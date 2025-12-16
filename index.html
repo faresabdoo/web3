@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة إلى Web3 - دليلك التفاعلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .active-tab {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .tech-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card.active {
+            border-color: #667eea;
+            background-color: #f3f4f6;
+        }
+        
+        .comparison-toggle {
+            transition: all 0.3s ease;
+        }
+        
+        .skeleton {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .smooth-appear {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .author-badge {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Author Banner - Top -->
+    <div class="author-badge text-white py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center gap-3">
+                <i class="fas fa-user-graduate text-2xl"></i>
+                <p class="text-lg font-bold">
+                    <i class="fas fa-star text-yellow-200 ms-1"></i>
+                    عمل الطالب: فارس عبدالناصر سليمان
+                    <i class="fas fa-star text-yellow-200 me-1"></i>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-cube text-purple-600 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">رحلة إلى Web3</h1>
+                </div>
+                <div class="hidden md:flex gap-6">
+                    <a href="#hero" class="text-gray-600 hover:text-purple-600 transition">الرئيسية</a>
+                    <a href="#evolution" class="text-gray-600 hover:text-purple-600 transition">التطور</a>
+                    <a href="#tech" class="text-gray-600 hover:text-purple-600 transition">التقنيات</a>
+                    <a href="#comparison" class="text-gray-600 hover:text-purple-600 transition">المقارنة</a>
+                    <a href="#ecosystem" class="text-gray-600 hover:text-purple-600 transition">النظام البيئي</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto smooth-appear">
+                <i class="fas fa-rocket text-6xl mb-6"></i>
+                <h2 class="text-5xl font-bold mb-6">ما هو Web3؟</h2>
+                <p class="text-xl mb-8 leading-relaxed">
+                    Web3 ليس مجرد عملات رقمية - إنه الجيل القادم من الإنترنت. حيث تمتلك بياناتك، تتحكم في هويتك الرقمية، وتشارك في اقتصاد لامركزي مبني على الشفافية والثقة.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-lg p-6 card-hover">
+                        <i class="fas fa-shield-alt text-4xl mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">الملكية الحقيقية</h3>
+                        <p>أنت تمتلك بياناتك وأصولك الرقمية</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-lg p-6 card-hover">
+                        <i class="fas fa-network-wired text-4xl mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">لامركزية</h3>
+                        <p>لا توجد جهة واحدة تتحكم في كل شيء</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-lg p-6 card-hover">
+                        <i class="fas fa-lock-open text-4xl mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">شفافية</h3>
+                        <p>جميع المعاملات مسجلة وقابلة للتحقق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evolution Timeline -->
+    <section id="evolution" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">تطور الإنترنت</h2>
+            
+            <!-- Tab Selection -->
+            <div class="flex justify-center gap-4 mb-8 flex-wrap">
+                <button onclick="switchEvolution('web1')" id="btn-web1" class="active-tab px-6 py-3 rounded-lg font-semibold transition">
+                    Web 1.0
+                </button>
+                <button onclick="switchEvolution('web2')" id="btn-web2" class="px-6 py-3 rounded-lg font-semibold bg-gray-200 text-gray-700 transition hover:bg-gray-300">
+                    Web 2.0
+                </button>
+                <button onclick="switchEvolution('web3')" id="btn-web3" class="px-6 py-3 rounded-lg font-semibold bg-gray-200 text-gray-700 transition hover:bg-gray-300">
+                    Web 3.0
+                </button>
+            </div>
+
+            <!-- Content Display -->
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div id="evolution-content" class="smooth-appear">
+                    <div class="bg-purple-50 p-8 rounded-xl">
+                        <h3 class="text-3xl font-bold mb-4 text-purple-800">Web 1.0 (1990-2004)</h3>
+                        <p class="text-lg mb-4 text-gray-700">الإنترنت للقراءة فقط</p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-circle text-purple-600 text-xs mt-2"></i>
+                                <span>صفحات ثابتة وغير تفاعلية</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-circle text-purple-600 text-xs mt-2"></i>
+                                <span>المحتوى من طرف واحد فقط</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-circle text-purple-600 text-xs mt-2"></i>
+                                <span>تقنيات HTML و CSS البسيطة</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-circle text-purple-600 text-xs mt-2"></i>
+                                <span>المستخدم كمستهلك للمعلومات فقط</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <canvas id="evolutionChart" class="max-w-full"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Technologies Grid -->
+    <section id="tech" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">التقنيات الأساسية</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div onclick="showTechDetails('blockchain')" class="tech-card bg-white p-6 rounded-xl shadow-md cursor-pointer border-2 border-transparent">
+                    <div class="flex items-center gap-4 mb-3">
+                        <i class="fas fa-link text-4xl text-blue-600"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">Blockchain</h3>
+                    </div>
+                    <p class="text-gray-600">سلسلة الكتل - أساس Web3</p>
+                </div>
+
+                <div onclick="showTechDetails('smart-contracts')" class="tech-card bg-white p-6 rounded-xl shadow-md cursor-pointer border-2 border-transparent">
+                    <div class="flex items-center gap-4 mb-3">
+                        <i class="fas fa-file-contract text-4xl text-green-600"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">العقود الذكية</h3>
+                    </div>
+                    <p class="text-gray-600">اتفاقيات ذاتية التنفيذ</p>
+                </div>
+
+                <div onclick="showTechDetails('crypto')" class="tech-card bg-white p-6 rounded-xl shadow-md cursor-pointer border-2 border-transparent">
+                    <div class="flex items-center gap-4 mb-3">
+                        <i class="fas fa-coins text-4xl text-yellow-600"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">العملات الرقمية</h3>
+                    </div>
+                    <p class="text-gray-600">نظام مالي لامركزي</p>
+                </div>
+
+                <div onclick="showTechDetails('wallets')" class="tech-card bg-white p-6 rounded-xl shadow-md cursor-pointer border-2 border-transparent">
+                    <div class="flex items-center gap-4 mb-3">
+                        <i class="fas fa-wallet text-4xl text-purple-600"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">المحافظ الرقمية</h3>
+                    </div>
+                    <p class="text-gray-600">مفتاح هويتك الرقمية</p>
+                </div>
+
+                <div onclick="showTechDetails('dapps')" class="tech-card bg-white p-6 rounded-xl shadow-md cursor-pointer border-2 border-transparent">
+                    <div class="flex items-center gap-4 mb-3">
+                        <i class="fas fa-mobile-alt text-4xl text-red-600"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">التطبيقات اللامركزية</h3>
+                    </div>
+                    <p class="text-gray-600">تطبيقات بدون خوادم مركزية</p>
+                </div>
+
+                <div onclick="showTechDetails('ipfs')" class="tech-card bg-white p-6 rounded-xl shadow-md cursor-pointer border-2 border-transparent">
+                    <div class="flex items-center gap-4 mb-3">
+                        <i class="fas fa-database text-4xl text-indigo-600"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">IPFS</h3>
+                    </div>
+                    <p class="text-gray-600">تخزين ملفات لامركزي</p>
+                </div>
+            </div>
+
+            <!-- Tech Details Panel -->
+            <div id="tech-details" class="bg-white p-8 rounded-xl shadow-lg hidden smooth-appear">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="tech-title" class="text-3xl font-bold text-gray-800"></h3>
+                    <button onclick="closeTechDetails()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <p id="tech-description" class="text-lg text-gray-700 mb-4"></p>
+                <div id="tech-features" class="space-y-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web2 vs Web3 Comparison -->
+    <section id="comparison" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Web2 مقابل Web3</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-l from-purple-100 to-blue-100 p-8 rounded-xl shadow-lg">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right">
+                            <thead>
+                                <tr class="border-b-2 border-purple-300">
+                                    <th class="py-4 px-4 font-bold text-xl text-gray-800">المعيار</th>
+                                    <th class="py-4 px-4 font-bold text-xl text-blue-700">Web2</th>
+                                    <th class="py-4 px-4 font-bold text-xl text-purple-700">Web3</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-200">
+                                <tr class="hover:bg-white/50 transition">
+                                    <td class="py-4 px-4 font-semibold text-gray-700">
+                                        <i class="fas fa-sign-in-alt ms-2"></i>
+                                        تسجيل الدخول
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">حساب ببريد إلكتروني وكلمة مرور</td>
+                                    <td class="py-4 px-4 text-gray-600">محفظة رقمية واحدة لكل شيء</td>
+                                </tr>
+                                <tr class="hover:bg-white/50 transition">
+                                    <td class="py-4 px-4 font-semibold text-gray-700">
+                                        <i class="fas fa-database ms-2"></i>
+                                        ملكية البيانات
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">الشركات تمتلك بياناتك</td>
+                                    <td class="py-4 px-4 text-gray-600">أنت تمتلك بياناتك</td>
+                                </tr>
+                                <tr class="hover:bg-white/50 transition">
+                                    <td class="py-4 px-4 font-semibold text-gray-700">
+                                        <i class="fas fa-money-bill-wave ms-2"></i>
+                                        المدفوعات
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">بطاقات بنكية ووسطاء</td>
+                                    <td class="py-4 px-4 text-gray-600">عملات رقمية مباشرة</td>
+                                </tr>
+                                <tr class="hover:bg-white/50 transition">
+                                    <td class="py-4 px-4 font-semibold text-gray-700">
+                                        <i class="fas fa-server ms-2"></i>
+                                        البنية التحتية
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">خوادم مركزية</td>
+                                    <td class="py-4 px-4 text-gray-600">شبكة لامركزية</td>
+                                </tr>
+                                <tr class="hover:bg-white/50 transition">
+                                    <td class="py-4 px-4 font-semibold text-gray-700">
+                                        <i class="fas fa-eye ms-2"></i>
+                                        الشفافية
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">خوارزميات ومعاملات مخفية</td>
+                                    <td class="py-4 px-4 text-gray-600">كل شيء مسجل على البلوكشين</td>
+                                </tr>
+                                <tr class="hover:bg-white/50 transition">
+                                    <td class="py-4 px-4 font-semibold text-gray-700">
+                                        <i class="fas fa-user-shield ms-2"></i>
+                                        الخصوصية
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">تتبع مستمر للبيانات</td>
+                                    <td class="py-4 px-4 text-gray-600">هوية مجهولة أو شبه مجهولة</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Dashboard -->
+    <section id="ecosystem" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">النظام البيئي لـ Web3</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">التمويل اللامركزي</h3>
+                        <i class="fas fa-chart-line text-3xl text-green-600"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-green-600 mb-2">$85B+</p>
+                    <p class="text-gray-600">القيمة الإجمالية المقفلة (TVL)</p>
+                    <div class="mt-4 space-y-2 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>المنصات:</span>
+                            <span class="font-semibold">Uniswap, Aave, Compound</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">الرموز غير القابلة للاستبدال</h3>
+                        <i class="fas fa-image text-3xl text-purple-600"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-purple-600 mb-2">$24B+</p>
+                    <p class="text-gray-600">حجم التداول السنوي</p>
+                    <div class="mt-4 space-y-2 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>المنصات:</span>
+                            <span class="font-semibold">OpenSea, Blur, Magic Eden</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">المنظمات اللامركزية</h3>
+                        <i class="fas fa-users text-3xl text-blue-600"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-blue-600 mb-2">12,000+</p>
+                    <p class="text-gray-600">منظمة نشطة</p>
+                    <div class="mt-4 space-y-2 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>أمثلة:</span>
+                            <span class="font-semibold">MakerDAO, Uniswap DAO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800 text-center">توزيع قطاعات Web3</h3>
+                    <canvas id="sectorChart"></canvas>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800 text-center">نمو المستخدمين (2020-2025)</h3>
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits & Challenges -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">تحليل متوازن</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-green-50 p-8 rounded-xl shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fas fa-check-circle text-4xl text-green-600"></i>
+                        <h3 class="text-2xl font-bold text-green-800">المزايا</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-plus text-green-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>الملكية الحقيقية:</strong> أنت تمتلك أصولك الرقمية بالفعل</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-plus text-green-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>لا رقابة:</strong> لا يمكن لأحد حظر حسابك أو تجميد أموالك</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-plus text-green-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>شفافية:</strong> جميع المعاملات قابلة للتحقق على البلوكشين</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-plus text-green-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>عولمة:</strong> الوصول من أي مكان بدون وسطاء</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-plus text-green-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>ابتكار:</strong> نماذج أعمال وتطبيقات جديدة كلياً</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-red-50 p-8 rounded-xl shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fas fa-exclamation-triangle text-4xl text-red-600"></i>
+                        <h3 class="text-2xl font-bold text-red-800">التحديات</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-minus text-red-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>التعقيد التقني:</strong> منحنى تعلم حاد للمستخدمين الجدد</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-minus text-red-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>الأمان:</strong> فقدان المفاتيح الخاصة يعني فقدان كل شيء</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-minus text-red-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>قابلية التوسع:</strong> بعض الشبكات بطيئة ومكلفة</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-minus text-red-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>التنظيم:</strong> قوانين غير واضحة في معظم الدول</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-minus text-red-600 mt-1"></i>
+                            <span class="text-gray-700"><strong>البيئة:</strong> بعض البلوكشينات تستهلك طاقة كبيرة</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section class="py-16 bg-gradient-to-l from-purple-100 to-blue-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">اختبر معلوماتك!</h2>
+            
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                <div id="quiz-container">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800" id="question-text">ما هي الميزة الأساسية لـ Web3؟</h3>
+                    <div class="space-y-3" id="quiz-options">
+                        <button onclick="checkAnswer(0)" class="quiz-option w-full text-right p-4 rounded-lg border-2 border-gray-300 hover:border-purple-500 transition bg-white">
+                            سرعة أكبر في تصفح الإنترنت
+                        </button>
+                        <button onclick="checkAnswer(1)" class="quiz-option w-full text-right p-4 rounded-lg border-2 border-gray-300 hover:border-purple-500 transition bg-white">
+                            ملكية المستخدم لبياناته وأصوله الرقمية
+                        </button>
+                        <button onclick="checkAnswer(2)" class="quiz-option w-full text-right p-4 rounded-lg border-2 border-gray-300 hover:border-purple-500 transition bg-white">
+                            واجهات أجمل للمواقع
+                        </button>
+                        <button onclick="checkAnswer(3)" class="quiz-option w-full text-right p-4 rounded-lg border-2 border-gray-300 hover:border-purple-500 transition bg-white">
+                            إعلانات أقل
+                        </button>
+                    </div>
+                    <div id="quiz-feedback" class="mt-6 p-4 rounded-lg hidden"></div>
+                    <button onclick="nextQuestion()" id="next-btn" class="mt-4 px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition hidden">
+                        السؤال التالي
+                    </button>
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-gray-600">السؤال <span id="current-question">1</span> من 3</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <!-- Author Section - Footer -->
+            <div class="text-center mb-6">
+                <div class="inline-block author-badge px-8 py-4 rounded-xl">
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        <i class="fas fa-graduation-cap text-3xl"></i>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-800">من إعداد الطالب</p>
+                            <p class="text-2xl font-bold text-white">فارس عبدالناصر سليمان</p>
+                        </div>
+                        <i class="fas fa-award text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-6">
+                <div class="flex justify-center gap-6 mb-4">
+                    <i class="fab fa-ethereum text-3xl hover:text-purple-400 transition cursor-pointer"></i>
+                    <i class="fab fa-bitcoin text-3xl hover:text-yellow-400 transition cursor-pointer"></i>
+                    <i class="fas fa-cube text-3xl hover:text-blue-400 transition cursor-pointer"></i>
+                </div>
+                <p class="text-gray-400 text-center">رحلة إلى Web3 - دليلك الشامل لفهم مستقبل الإنترنت</p>
+                <p class="text-gray-500 text-sm mt-2 text-center">تم التطوير بشغف لمجتمع Web3 العربي | 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Evolution Data
+        const evolutionData = {
+            web1: {
+                title: 'Web 1.0 (1990-2004)',
+                subtitle: 'الإنترنت للقراءة فقط',
+                features: [
+                    'صفحات ثابتة وغير تفاعلية',
+                    'المحتوى من طرف واحد فقط',
+                    'تقنيات HTML و CSS البسيطة',
+                    'المستخدم كمستهلك للمعلومات فقط'
+                ],
+                chartData: {
+                    labels: ['تحكم المستخدم', 'تحكم الشركات'],
+                    data: [10, 90],
+                    colors: ['#93c5fd', '#6366f1']
+                }
+            },
+            web2: {
+                title: 'Web 2.0 (2004-2020)',
+                subtitle: 'الإنترنت التفاعلي',
+                features: [
+                    'منصات التواصل الاجتماعي',
+                    'المستخدم ينشئ المحتوى',
+                    'تطبيقات ديناميكية وتفاعلية',
+                    'الشركات تمتلك وتتحكم في البيانات'
+                ],
+                chartData: {
+                    labels: ['تحكم المستخدم', 'تحكم الشركات'],
+                    data: [25, 75],
+                    colors: ['#93c5fd', '#6366f1']
+                }
+            },
+            web3: {
+                title: 'Web 3.0 (2020-الآن)',
+                subtitle: 'الإنترنت اللامركزي',
+                features: [
+                    'المستخدم يمتلك بياناته وأصوله',
+                    'تطبيقات لامركزية (dApps)',
+                    'البلوكشين والعقود الذكية',
+                    'اقتصاد رقمي مملوك للمستخدمين'
+                ],
+                chartData: {
+                    labels: ['تحكم المستخدم', 'تحكم الشركات'],
+                    data: [80, 20],
+                    colors: ['#93c5fd', '#6366f1']
+                }
+            }
+        };
+
+        let currentEvolutionChart = null;
+
+        function switchEvolution(version) {
+            // Update button styles
+            ['web1', 'web2', 'web3'].forEach(v => {
+                const btn = document.getElementById(`btn-${v}`);
+                if (v === version) {
+                    btn.className = 'active-tab px-6 py-3 rounded-lg font-semibold transition';
+                } else {
+                    btn.className = 'px-6 py-3 rounded-lg font-semibold bg-gray-200 text-gray-700 transition hover:bg-gray-300';
+                }
+            });
+
+            const data = evolutionData[version];
+            const contentDiv = document.getElementById('evolution-content');
+            
+            contentDiv.innerHTML = `
+                <div class="bg-purple-50 p-8 rounded-xl smooth-appear">
+                    <h3 class="text-3xl font-bold mb-4 text-purple-800">${data.title}</h3>
+                    <p class="text-lg mb-4 text-gray-700">${data.subtitle}</p>
+                    <ul class="space-y-3 text-gray-600">
+                        ${data.features.map(f => `
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-circle text-purple-600 text-xs mt-2"></i>
+                                <span>${f}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            // Update chart
+            if (currentEvolutionChart) {
+                currentEvolutionChart.destroy();
+            }
+
+            const ctx = document.getElementById('evolutionChart').getContext('2d');
+            currentEvolutionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.chartData.labels,
+                    datasets: [{
+                        data: data.chartData.data,
+                        backgroundColor: data.chartData.colors,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true,
+                            labels: {
+                                font: {
+                                    family: 'Cairo',
+                                    size: 14
+                                },
+                                padding: 15
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'توزيع التحكم في البيانات',
+                            font: {
+                                family: 'Cairo',
+                                size: 16,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Technology Details
+        const techData = {
+            'blockchain': {
+                title: 'Blockchain - سلسلة الكتل',
+                description: 'قاعدة بيانات موزعة تسجل المعاملات في كتل مرتبطة ومشفرة، لا يمكن تعديلها أو حذفها بعد تسجيلها.',
+                features: [
+                    'اللامركزية: لا توجد جهة واحدة تتحكم في البيانات',
+                    'الأمان: التشفير المتقدم يحمي المعاملات',
+                    'الشفافية: جميع المعاملات مرئية وقابلة للتحقق',
+                    'عدم القابلية للتغيير: البيانات المسجلة دائمة'
+                ]
+            },
+            'smart-contracts': {
+                title: 'العقود الذكية',
+                description: 'برامج تعمل على البلوكشين تنفذ اتفاقيات تلقائياً عند تحقق شروط محددة، بدون وسطاء.',
+                features: [
+                    'التنفيذ التلقائي: تعمل بمجرد تحقق الشروط',
+                    'الموثوقية: لا يمكن التلاعب بها أو إيقافها',
+                    'الشفافية: الكود مفتوح للجميع',
+                    'التوفير: تلغي الحاجة للوسطاء والمحامين'
+                ]
+            },
+            'crypto': {
+                title: 'العملات الرقمية',
+                description: 'أصول رقمية تعمل كوسيلة للتبادل، مشفرة ولا مركزية، تُدار بواسطة البلوكشين.',
+                features: [
+                    'اللامركزية: لا تتحكم بها حكومة أو بنك مركزي',
+                    'سرعة التحويل: معاملات عالمية في دقائق',
+                    'رسوم منخفضة: تكلفة أقل من البنوك التقليدية',
+                    'الشمولية المالية: يمكن لأي شخص الوصول إليها'
+                ]
+            },
+            'wallets': {
+                title: 'المحافظ الرقمية',
+                description: 'تطبيقات تحفظ مفاتيحك الخاصة وتسمح لك بإدارة عملاتك الرقمية وأصولك على البلوكشين.',
+                features: [
+                    'الأمان: المفاتيح الخاصة محمية بتشفير قوي',
+                    'السيطرة الكاملة: أنت المسؤول الوحيد عن أصولك',
+                    'التنوع: دعم عملات ورموز متعددة',
+                    'سهولة الاستخدام: واجهات بسيطة للتحويلات والتخزين'
+                ]
+            },
+            'dapps': {
+                title: 'التطبيقات اللامركزية (dApps)',
+                description: 'تطبيقات تعمل على شبكة البلوكشين بدلاً من الخوادم المركزية، مفتوحة المصدر ولا يتحكم بها أحد.',
+                features: [
+                    'اللامركزية: تعمل على شبكة نظير لنظير',
+                    'المصدر المفتوح: الكود متاح للجميع',
+                    'الحوافز: مكافآت للمساهمين والمستخدمين',
+                    'المقاومة للرقابة: لا يمكن حظرها أو إيقافها'
+                ]
+            },
+            'ipfs': {
+                title: 'IPFS - نظام الملفات اللامركزي',
+                description: 'بروتوكول لتخزين ومشاركة الملفات بطريقة موزعة، حيث تُخزن الملفات عبر شبكة من الأجهزة.',
+                features: [
+                    'التوزيع: الملفات موزعة على شبكة عالمية',
+                    'السرعة: تحميل أسرع من مصادر متعددة',
+                    'الموثوقية: لا نقطة فشل واحدة',
+                    'الكفاءة: تقليل التكرار وتوفير التخزين'
+                ]
+            }
+        };
+
+        function showTechDetails(tech) {
+            const data = techData[tech];
+            const detailsDiv = document.getElementById('tech-details');
+            
+            // Remove active class from all cards
+            document.querySelectorAll('.tech-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Add active class to clicked card
+            event.currentTarget.classList.add('active');
+            
+            document.getElementById('tech-title').textContent = data.title;
+            document.getElementById('tech-description').textContent = data.description;
+            
+            const featuresDiv = document.getElementById('tech-features');
+            featuresDiv.innerHTML = data.features.map(f => `
+                <div class="flex items-start gap-3 text-gray-700">
+                    <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+            
+            detailsDiv.classList.remove('hidden');
+            detailsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeTechDetails() {
+            document.getElementById('tech-details').classList.add('hidden');
+            document.querySelectorAll('.tech-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+
+        // Quiz Logic
+        const quizQuestions = [
+            {
+                question: 'ما هي الميزة الأساسية لـ Web3؟',
+                options: [
+                    'سرعة أكبر في تصفح الإنترنت',
+                    'ملكية المستخدم لبياناته وأصوله الرقمية',
+                    'واجهات أجمل للمواقع',
+                    'إعلانات أقل'
+                ],
+                correct: 1
+            },
+            {
+                question: 'ما هو Blockchain؟',
+                options: [
+                    'نوع من العملات الرقمية',
+                    'قاعدة بيانات موزعة ومشفرة',
+                    'متصفح ويب جديد',
+                    'شركة تقنية'
+                ],
+                correct: 1
+            },
+            {
+                question: 'ما الفرق الرئيسي بين Web2 و Web3؟',
+                options: [
+                    'Web3 أسرع فقط',
+                    'Web3 يستخدم ألوان مختلفة',
+                    'Web3 لامركزي والمستخدم يمتلك بياناته',
+                    'لا يوجد فرق حقيقي'
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+        let answered = false;
+
+        function checkAnswer(selected) {
+            if (answered) return;
+            
+            answered = true;
+            const correct = quizQuestions[currentQuestionIndex].correct;
+            const feedback = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options[selected].classList.add('border-4');
+            
+            if (selected === correct) {
+                options[selected].classList.add('bg-green-100', 'border-green-500');
+                feedback.className = 'mt-6 p-4 rounded-lg bg-green-100 border-2 border-green-500';
+                feedback.innerHTML = '<i class="fas fa-check-circle text-green-600 ms-2"></i> إجابة صحيحة! أحسنت!';
+                quizScore++;
+            } else {
+                options[selected].classList.add('bg-red-100', 'border-red-500');
+                options[correct].classList.add('bg-green-100', 'border-green-500', 'border-4');
+                feedback.className = 'mt-6 p-4 rounded-lg bg-red-100 border-2 border-red-500';
+                feedback.innerHTML = '<i class="fas fa-times-circle text-red-600 ms-2"></i> إجابة خاطئة. الإجابة الصحيحة محددة باللون الأخضر.';
+            }
+            
+            feedback.classList.remove('hidden');
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const question = quizQuestions[currentQuestionIndex];
+            
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = question.options.map((opt, idx) => `
+                <button onclick="checkAnswer(${idx})" class="quiz-option w-full text-right p-4 rounded-lg border-2 border-gray-300 hover:border-purple-500 transition bg-white">
+                    ${opt}
+                </button>
+            `).join('');
+            
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function showQuizResults() {
+            const container = document.getElementById('quiz-container');
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            
+            let message, icon, color;
+            if (percentage === 100) {
+                message = 'ممتاز! لديك فهم رائع لـ Web3!';
+                icon = 'fa-trophy';
+                color = 'text-yellow-600';
+            } else if (percentage >= 66) {
+                message = 'جيد جداً! أنت على الطريق الصحيح!';
+                icon = 'fa-star';
+                color = 'text-green-600';
+            } else {
+                message = 'لا بأس! راجع المحتوى وحاول مرة أخرى.';
+                icon = 'fa-book';
+                color = 'text-blue-600';
+            }
+            
+            container.innerHTML = `
+                <div class="text-center smooth-appear">
+                    <i class="fas ${icon} text-6xl ${color} mb-4"></i>
+                    <h3 class="text-3xl font-bold mb-4 text-gray-800">نتيجتك</h3>
+                    <p class="text-5xl font-bold text-purple-600 mb-4">${quizScore} / ${quizQuestions.length}</p>
+                    <p class="text-2xl mb-6 text-gray-700">${percentage}%</p>
+                    <p class="text-xl text-gray-600 mb-8">${message}</p>
+                    <button onclick="resetQuiz()" class="px-8 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition">
+                        <i class="fas fa-redo ms-2"></i>
+                        إعادة الاختبار
+                    </button>
+                </div>
+            `;
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            answered = false;
+            
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <h3 class="text-2xl font-bold mb-4 text-gray-800" id="question-text"></h3>
+                <div class="space-y-3" id="quiz-options"></div>
+                <div id="quiz-feedback" class="mt-6 p-4 rounded-lg hidden"></div>
+                <button onclick="nextQuestion()" id="next-btn" class="mt-4 px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition hidden">
+                    السؤال التالي
+                </button>
+            `;
+            
+            loadQuestion();
+        }
+
+        // Initialize Charts
+        function initCharts() {
+            // Sector Distribution Chart
+            const sectorCtx = document.getElementById('sectorChart').getContext('2d');
+            new Chart(sectorCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['DeFi', 'NFTs', 'DAOs', 'Gaming', 'Infrastructure', 'أخرى'],
+                    datasets: [{
+                        data: [35, 25, 15, 12, 8, 5],
+                        backgroundColor: [
+                            '#10b981',
+                            '#8b5cf6',
+                            '#3b82f6',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#6b7280'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true,
+                            labels: {
+                                font: {
+                                    family: 'Cairo',
+                                    size: 12
+                                },
+                                padding: 10
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Growth Chart
+            const growthCtx = document.getElementById('growthChart').getContext('2d');
+            new Chart(growthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'عدد المستخدمين (بالملايين)',
+                        data: [5, 15, 35, 65, 120, 200],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#8b5cf6'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            rtl: true,
+                            labels: {
+                                font: {
+                                    family: 'Cairo',
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: {
+                                    family: 'Cairo'
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    family: 'Cairo'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            switchEvolution('web1');
+            initCharts();
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
